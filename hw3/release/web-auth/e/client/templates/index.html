@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+<head>
+  <title>Grad Shop</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      text-align: center;
+      padding: 50px;
+      background: #fafafa;
+    }
+    a {
+      color: #007BFF;
+      text-decoration: none;
+      margin: 0 10px;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <h2>Welcome to Grad Shop</h2>
+  {% if user %}
+    <p>Hello, <b>{{ user }}</b> –
+      <a href="/profile">Profile</a> |
+      <a href="/logout">Logout</a>
+    </p>
+  {% else %}
+    <a href="/login">Log in with OAuth</a>
+  {% endif %}
+</body>
+</html>

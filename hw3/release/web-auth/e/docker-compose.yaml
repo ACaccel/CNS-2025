@@ -1,0 +1,24 @@
+version: "3.9"
+services:
+  auth_server:
+    build: ./auth_server
+    ports:
+      - "17600:8000"
+
+  client:
+    build: ./client
+    ports:
+      - "17601:8001"
+    environment:
+      - AUTH_SERVER_URL=http://cns.csie.org:17600
+    depends_on:
+      - auth_server
+
+  oracle:
+    build: ./oracle
+    environment:
+      - AUTH_SERVER_URL=http://cns.csie.org:17600
+    ports:
+      - "17602:8002"
+    depends_on:
+      - auth_server

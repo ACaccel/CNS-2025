@@ -1,0 +1,14 @@
+#!/usr/bin/expect -f
+
+spawn openssl s_client -connect cns.csie.org:12345 -cert tmp/client.crt -key tmp/client.key -CAfile tmp/rootCA.crt
+
+expect "login as:"
+send "Alice0205\r"
+
+expect "password:"
+send "IlovewonderfulCNS\r"
+
+expect "Enter your command:"
+send "give_me_flag_orzzzzz\r"
+
+interact
